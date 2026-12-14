@@ -1,0 +1,8 @@
+split,left,left_round,right,right_round,exact,n,matching_prefix_tokens,compared_positions
+main,v1_sched,1,v2_full,1,39,40,3144,3172
+main,fixedmix,1,v1_sched,1,39,40,3144,3172
+heldout,v1_sched,1,v2_full,1,39,40,3042,3080
+heldout,fixedmix,1,v1_sched,1,40,40,3080,3080
+heldout,v0,1,v0,2,40,40,3080,3080
+heldout,fixedmix,1,fixedmix,2,40,40,3080,3080
+heldout,v2_full,1,v2_full,2,39,40,3042,3080

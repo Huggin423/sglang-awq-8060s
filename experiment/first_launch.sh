@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=$PWD
+proj=$HOME/sglang-qwen35-27b-20261116
+image=sha256:a67fb68483f05249ce102a1494fe5f97b3c2c133c8822b715d9d36c0fd172259
+name=sysopt-v2-native
+port=31286
+mkdir -p raw traces cache
+test ! -e raw/ready.json
+exec 8>"$proj/benchmark.lock"
+flock -n 8 || { echo 'AMD benchmark lock occupied'; exit 2; }
+if fuser /dev/kfd >/dev/null 2>&1; then echo 'GPU in use'; exit 2; fi
+test -z "$(ss -ltnH sport = :31286)"
+umask 077
+python3 -c 'import secrets;print(secrets.token_hex(24))' > .admin
+docker image inspect "$image" --format '{{.Id}} {{json .RepoDigests}}' > raw/image.txt
+start() {
+  local mode=$1
+  local extra=()
+  if [[ $mode == compat ]]; then
+    extra+=(-v "$root/checkpoint_config.json:/model/config.json:ro")
+  fi
+  docker run -d --name "$name" --network host --device /dev/kfd --device /dev/dri --cap-add SYS_PTRACE \
+    --group-add "$(getent group video | cut -d: -f3)" --group-add "$(getent group render | cut -d: -f3)" --shm-size 8g \
+    -e HF_HUB_OFFLINE=1 -e SGLANG_USE_AITER=0 -e SGLANG_MAMBA_CONV_DTYPE=float16 -e SGLANG_LOG_FORWARD_ITERS=1 \
+    -e XDG_CACHE_HOME=/cache -e TRITON_CACHE_DIR=/cache/triton \
+    -v "$proj/Qwen3.5-27B-AWQ:/model:ro" -v "$root/traces:/traces" -v "$root/cache:/cache" \
+    "${extra[@]}" "$image" python3 -m sglang.launch_server --model-path /model --served-model-name Qwen3.5-27B-AWQ \
+    --host 127.0.0.1 --port "$port" --quantization awq --dtype half --tp-size 1 --attention-backend triton --sampling-backend pytorch \
+    --context-length 8192 --max-total-tokens 4096 --max-mamba-cache-size 55 --max-running-requests 8 --mem-fraction-static 0.65 \
+    --schedule-policy fcfs --chunked-prefill-size 8192 --enable-metrics --decode-log-interval 1 --admin-api-key "$(cat .admin)" > "raw/container-$mode.id"
+}
+wait_ready() {
+  for i in $(seq 1 600); do
+    if curl -fsS --max-time 2 http://127.0.0.1:31286/health >/dev/null 2>&1; then
+      curl -fsS http://127.0.0.1:31286/server_info > raw/ready.json
+      return
+    fi
+    [[ "$(docker inspect -f '{{.State.Running}}' "$name")" == true ]] || return 1
+    sleep 2
+  done
+  return 1
+}
+save_log() {
+  docker logs -t "$name" 2>&1 | python3 -c 'from pathlib import Path;import sys;sys.stdout.write(sys.stdin.read().replace(Path(".admin").read_text().strip(),"<redacted>"))' > "$1"
+}
+start original
+if ! wait_ready; then
+  save_log raw/original-start.log
+  if ! grep -Eiq 'qkv_proj|qweight|weight_loader' raw/original-start.log; then exit 3; fi
+  docker rm -f "$name" >/dev/null
+  python3 - <<'PY'
+import json,os
+from pathlib import Path
+p=Path.home()/'sglang-qwen35-27b-20261116/Qwen3.5-27B-AWQ/config.json'
+cfg=json.loads(p.read_text())
+lst=cfg['quantization_config']['modules_to_not_convert']
+assert 'self_attn.qkv_proj' not in lst
+lst.append('self_attn.qkv_proj')
+Path('checkpoint_config.json').write_text(json.dumps(cfg,indent=2))
+PY
+  start compat
+  wait_ready || { save_log raw/compat-start.log; exit 4; }
+fi
+docker inspect --format '{{json .Mounts}}' "$name" > raw/mounts.json
+save_log raw/startup.log
+echo ready
+while [[ ! -f stop-service ]]; do
+  [[ "$(docker inspect -f '{{.State.Running}}' "$name")" == true ]] || break
+  sleep 3
+done
+save_log raw/server.log
+docker stop "$name" >/dev/null

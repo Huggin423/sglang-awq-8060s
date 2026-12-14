@@ -1,0 +1,214 @@
+{
+  "v0-native-saturation-TP-0-DECODE.trace.json.gz": {
+    "device_events": 4412,
+    "span_ms": 2346.8648720703127,
+    "busy_ms": 2334.8507109375,
+    "idle_ms": 12.0141611328125,
+    "idle_pct": 0.5119238553438348,
+    "summed_ms": 2335.1435270000006,
+    "labels": [
+      "step[DECODE bs=8 g_sq=8 g_sqsq=8 g_sqsk=2909 g_sk=2909 forward_id=6262]",
+      "step[DECODE bs=8 g_sq=8 g_sqsq=8 g_sqsk=2901 g_sk=2901 forward_id=6261]",
+      "step[DECODE bs=8 g_sq=8 g_sqsq=8 g_sqsk=2893 g_sk=2893 forward_id=6260]",
+      "step[DECODE bs=8 g_sq=8 g_sqsq=8 g_sqsk=2885 g_sk=2885 forward_id=6259]"
+    ],
+    "sync_calls": 5,
+    "sync_ms": 2331.9293427734374,
+    "sync_gpu_busy_ms": 2321.6266064453125,
+    "categories": {
+      "AWQ 解量化 / GEMM": 98.06441512149487,
+      "Mamba / SSM": 1.4340556635086832,
+      "Sampling / Elementwise / 归一化": 0.29251187008514873,
+      "Attention / 位置编码": 0.19857550280677025,
+      "未归类 kernel": 0.00635930932223165,
+      "内存拷贝或清零": 0.004082532782148768
+    },
+    "top": [
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "awq_dequantize_kernel",
+        "n": 944,
+        "total_ms": 1107.0161310000005,
+        "share_pct": 47.40677042760636
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "Cijk_Ailk_Bljk_HHS_BH_Bias_HA_S_SAV_UserArgs_MT96x96x32_MI16x16x1_SN_LDSB0_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_ISA1151_IU1_K1_LDSTI0_LBSPPA3072_LBSPPB128_LBSPPM0_LPA16_LPB16_LPM0_LRVW16_LWPMn1_MIAV1_MIWT3_3_MO40_NTn1_NTA0_NTB0_NTC0_NTD0_NTM0_NEPBS0_NLCA3_NLCB1_ONLL1_PGR2_PLR1_PKA0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "n": 944,
+        "total_ms": 1072.1329960000005,
+        "share_pct": 45.912937838874015
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "Cijk_Alik_Bljk_HHS_BH_Bias_HA_S_SAV_UserArgs_MT96x128x32_MI16x16x1_SN_LDSB0_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_ISA1151_IU1_K1_LDSTI0_LBSPPA128_LBSPPB128_LBSPPM0_LPA16_LPB16_LPM0_LRVW16_LWPMn1_MIAV1_MIWT3_4_MO40_NTn1_NTA0_NTB0_NTC0_NTD0_NTM0_NEPBS0_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "n": 84,
+        "total_ms": 106.34065399999996,
+        "share_pct": 4.553923678370966
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+        "n": 192,
+        "total_ms": 31.25201699999998,
+        "share_pct": 1.338333881350325
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "Cijk_Alik_Bljk_HHS_BH_Bias_HA_S_SAV_UserArgs_MT32x32x32_MI16x16x1_SN_LDSB0_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA1_GRVWB8_GSUAMB_GLS0_ISA1151_IU1_K1_LDSTI0_LBSPPA128_LBSPPB128_LBSPPM0_LPA16_LPB16_LPM0_LRVW16_LWPMn1_MIAV1_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD0_NTM0_NEPBS0_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "n": 192,
+        "total_ms": 4.036805000000001,
+        "share_pct": 0.17287181508650795
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "_fwd_grouped_kernel_stage1",
+        "n": 64,
+        "total_ms": 4.017207999999999,
+        "share_pct": 0.17203259472281673
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "_gemma_fused_add_rmsnorm_kernel",
+        "n": 512,
+        "total_ms": 2.990112999999995,
+        "share_pct": 0.12804836042953835
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "_ZN7sgl_hip10activation18act_and_mul_kernelI6__halfTnPFT_RKS3_EXadL_Z4siluIS2_ES3_S5_EEEEvPS3_PS4_i",
+        "n": 256,
+        "total_ms": 2.1506700000000007,
+        "share_pct": 0.09210012040514716
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "_causal_conv1d_update_kernel",
+        "n": 192,
+        "total_ms": 1.364146,
+        "share_pct": 0.058418079412555085
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-DECODE.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "fused_qkvzba_split_reshape_cat_contiguous_kernel",
+        "n": 192,
+        "total_ms": 0.8638190000000001,
+        "share_pct": 0.03699211590260421
+      }
+    ]
+  },
+  "v0-native-saturation-TP-0-EXTEND.trace.json.gz": {
+    "device_events": 3951,
+    "span_ms": 10292.841017578125,
+    "busy_ms": 10261.781948242187,
+    "idle_ms": 31.0590693359375,
+    "idle_pct": 0.3017540957146311,
+    "summed_ms": 10262.958459000001,
+    "labels": [
+      "step[EXTEND bs=7 toks=2644 c_sq=2644 c_sqsq=1331302 c_sqsk=1331302 c_sk=2644 forward_id=6258]",
+      "step[EXTEND bs=1 toks=233 c_sq=233 c_sqsq=54289 c_sqsk=54289 c_sk=233 forward_id=6257]"
+    ],
+    "sync_calls": 2,
+    "sync_ms": 9158.415741210938,
+    "sync_gpu_busy_ms": 9153.1971171875,
+    "categories": {
+      "AWQ 解量化 / GEMM": 88.31891147382852,
+      "Mamba / SSM": 8.54521745852855,
+      "Sampling / Elementwise / 归一化": 2.50197739789955,
+      "Attention / 位置编码": 0.6229967728645563,
+      "内存拷贝或清零": 0.009361491657967938,
+      "未归类 kernel": 0.0015354052209167186
+    },
+    "top": [
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "Cijk_Ailk_Bljk_HHS_BH_Bias_HA_S_SAV_UserArgs_MT96x96x32_MI16x16x1_SN_LDSB0_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_ISA1151_IU1_K1_LDSTI0_LBSPPA3072_LBSPPB128_LBSPPM0_LPA16_LPB16_LPM0_LRVW16_LWPMn1_MIAV1_MIWT3_3_MO40_NTn1_NTA0_NTB0_NTC0_NTD0_NTM0_NEPBS0_NLCA3_NLCB1_ONLL1_PGR2_PLR1_PKA0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "n": 472,
+        "total_ms": 8186.910207000002,
+        "share_pct": 79.77144445927841
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "awq_dequantize_kernel",
+        "n": 472,
+        "total_ms": 565.4261970000001,
+        "share_pct": 5.509387953374743
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "chunk_fwd_kernel_o",
+        "n": 96,
+        "total_ms": 268.14731900000004,
+        "share_pct": 2.6127682390144615
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "Cijk_Alik_Bljk_HHS_BH_Bias_HA_S_SAV_UserArgs_MT128x96x32_MI16x16x1_SN_LDSB0_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_ISA1151_IU1_K1_LDSTI0_LBSPPA128_LBSPPB128_LBSPPM0_LPA16_LPB16_LPM0_LRVW16_LWPMn1_MIAV1_MIWT4_3_MO40_NTn1_NTA0_NTB0_NTC0_NTD0_NTM0_NEPBS0_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "n": 20,
+        "total_ms": 246.591604,
+        "share_pct": 2.4027341139995935
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "fused_qkvzba_split_reshape_cat_contiguous_kernel",
+        "n": 96,
+        "total_ms": 209.35501100000005,
+        "share_pct": 2.039908977867958
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "_causal_conv1d_fwd_kernel",
+        "n": 96,
+        "total_ms": 155.202436,
+        "share_pct": 1.5122582500945112
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+        "n": 96,
+        "total_ms": 116.442414,
+        "share_pct": 1.1345891583326733
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "recompute_w_u_fwd_kernel",
+        "n": 96,
+        "total_ms": 95.95768799999999,
+        "share_pct": 0.9349905135380416
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "_ZN7sgl_hip10activation18act_and_mul_kernelI6__halfTnPFT_RKS3_EXadL_Z4siluIS2_ES3_S5_EEEEvPS3_PS4_i",
+        "n": 128,
+        "total_ms": 81.16434500000001,
+        "share_pct": 0.7908474473929469
+      },
+      {
+        "trace": "v0-native-saturation-TP-0-EXTEND.trace.json.gz",
+        "event_type": "kernel",
+        "kernel": "_fwd_kernel",
+        "n": 32,
+        "total_ms": 58.979316,
+        "share_pct": 0.5746814257859405
+      }
+    ]
+  }
+}
